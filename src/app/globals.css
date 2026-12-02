@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-surface: #ffffff;
+  --color-blueprint: #f5f9fc;
+  --color-panel: #eff6fb;
+  --color-line: #d6e4f0;
+  --color-line-strong: #94b8d7;
+
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  --color-sky-brand: #0284c7;
+  --color-sky-deep: #0369a1;
+  --color-sky-tint: #e0f2fe;
+
+  --color-ok: #059669;
+  --color-ok-bg: #ecfdf5;
+  --color-warn: #d97706;
+  --color-warn-bg: #fffbeb;
+  --color-err: #dc2626;
+  --color-err-bg: #fef2f2;
+
+  --radius-spec: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html,
+  body {
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.bg-cad-grid {
+  background-color: var(--color-blueprint);
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.spec-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.spec-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-blueprint);
+}
+
+.spec-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 2px;
 }
